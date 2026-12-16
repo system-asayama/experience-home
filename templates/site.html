@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if post %}{{post.title}} | {% elif not home %}ブログ | {% endif %}株式会社Experience</title>
+<meta name="description" content="{{ (post.body|striptags|truncate(140)) if post else '岡山市に本社を置く株式会社Experienceの公式サイト。IT・経営支援から暮らしに関わる事業まで、事業内容と会社概要をご紹介します。' }}">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+{% macro logo() %}
+<a class="logo" href="/" aria-label="株式会社Experience ホーム">
+<svg width="44" height="40" viewBox="0 0 48 40" fill="currentColor" aria-hidden="true"><path d="M12 2h36L38 11H2zm0 13h28L30 24H2zm0 13h36L38 37H2z"/></svg>Experience</a>
+{% endmacro %}
+{% macro arrow() %}<svg width="23" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10h19m-7-7 7 7-7 7"/></svg>{% endmacro %}
+<body class="{{'home' if home else 'inner'}}">
+<header>{{logo()}}
+<button aria-label="メニュー" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+<nav id="nav">
+<a href="/">ホーム</a><a href="/#about">私たちについて</a><a href="/#business">事業内容</a><a href="/#works">開発実績</a><a href="/#company">会社概要</a>
+<a class="pill" href="/blog">ブログ {{arrow()}}</a>
+</nav>
+</header>
+<main>
+{% if home %}
+<section class="hero">
+<div>
+<h1>経験を、<br>未来の力に。</h1>
+<p>岡山から、テクノロジーと経営の知見で<br>企業と地域の挑戦を支えます。</p>
+</div>
+<a class="scroll" href="#blog"><i>{{arrow()}}</i>SCROLL</a>
+<span class="place"><svg width="16" height="19" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21S1 13 1 9a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="9" cy="9" r="3"/></svg> OKAYAMA, JAPAN</span>
+</section>
+{% endif %}
+{% if post %}
+<article>
+<a class="back" href="/blog">{{arrow()}} ブログ一覧</a>
+<div><time>{{post.published_at.strftime('%Y.%m.%d')}}</time> <small>{{post.category}}</small></div>
+<h1>{{post.title}}</h1>
+<div class="body">{{post.body|safe}}</div>
+<a class="back" href="/blog">{{arrow()}} ブログ一覧</a>
+</article>
+{% else %}
+<section id="blog">
+{% if home %}<h2>Blog</h2>{% else %}<h1>Blog</h1><p>ブログ</p>{% endif %}
+{% for row in rows %}
+<a class="entry" href="/blog/{{row.id}}"><time>{{row.published_at.strftime('%Y.%m.%d')}}</time><small>{{row.category}}</small><strong>{{row.title}}</strong>{% if not home %}{{arrow()}}{% endif %}</a>
+{% endfor %}
+{% if home %}<a class="all" href="/blog">一覧を見る <i>{{arrow()}}</i></a>
+{% else %}
+<div class="pages">{% if page>1 %}<a href="?page={{page-1}}">← 前のページ</a>{% endif %}{% if more %}<a href="?page={{page+1}}">次のページ →</a>{% endif %}</div>
+{% endif %}
+</section>
+{% endif %}
+{% if home %}
+<section class="block" id="about">
+<h2>About us<span>私たちについて</span></h2>
+<div><h3>現場の経験を、次の一歩へ。</h3>
+<p>株式会社Experienceは、岡山市を拠点に、システム開発と経営支援に取り組む会社です。日々の仕事で感じる不便や、事業を広げるときの悩みをお聞きし、業務の見直しから仕組みづくりまで一緒に進めます。</p></div>
+</section>
+<section class="block" id="business">
+<h2>Business<span>事業内容</span></h2>
+<div>
+{% for title,desc in [
+('IT・システム開発','業務に合わせたソフトウェアの企画・設計・開発から、導入後の保守、インターネットを活用した情報提供までを行います。'),
+('経営コンサルティング','企業の現状を分析し、経営戦略の立案や社内の情報システム構築、M&Aに向けた準備を支援します。'),
+('暮らしと地域の事業','食品や生活雑貨の企画・販売、飲食店の運営のほか、自動車や不動産に関わる事業も視野に入れています。')] %}
+<div class="service"><b>0{{loop.index}}</b><h3>{{title}}</h3><p>{{desc}}</p></div>
+{% endfor %}
+</div>
+</section>
+{% include "works.html" %}
+<section class="block" id="company">
+<h2>Company<span>会社概要</span></h2>
+<dl>{% for key,value in [('会社名','株式会社Experience'),('所在地','岡山県岡山市北区今8-14-13 ベスグロビル3F'),('設立','2025年6月30日'),('資本金','300万円')] %}
+<dt>{{key}}</dt><dd>{{value}}</dd>{% endfor %}</dl>
+</section>
+{% endif %}
+</main>
+<footer>{{logo()}}<span>© Experience Inc.</span></footer>
+<script>
+const menu = document.querySelector('button'), nav = document.querySelector('nav');
+function toggle(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.onclick = () => toggle(!nav.classList.contains('open'));
+nav.onclick = () => toggle(false);
+document.onkeydown = e => {if(e.key==='Escape') toggle(false)};
+</script>
+</body>
+</html>
