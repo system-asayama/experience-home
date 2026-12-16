@@ -46,3 +46,37 @@ class PublishingTest(unittest.TestCase):
         self.data.update(published=True, title="即時公開")
         response = self.client.post("/api/articles", headers=self.auth, json=self.data)
         self.assertIn("即時公開", self.client.get(response.json["url"]).text)
+
+
+class ContactTest(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+        self.data = dict(name="テスト", email="sender@example.org", message="ご相談")
+        settings = patch.dict(os.environ, CONTACT_TO="private@example.org",
+                              SMTP_USER="mail@example.org", SMTP_PASSWORD="mock")
+        settings.start()
+        self.addCleanup(settings.stop)
+
+    @patch("app.smtplib.SMTP_SSL")
+    def test_private_recipient(self, smtp):
+        html = self.client.get("/").text
+        self.assertNotIn("private@example.org", html)
+        self.assertNotIn("mailto:", html)
+        result = self.client.post("/contact", json={**self.data, "to": "other@example.org"})
+        self.assertEqual(result.json, {"sent": True})
+        mail = smtp.return_value.__enter__.return_value.send_message.call_args.args[0]
+        self.assertEqual(mail["To"], "private@example.org")
+        self.assertEqual(mail["Reply-To"], self.data["email"])
+        self.assertIn(self.data["message"], mail.get_content())
+
+    @patch("app.smtplib.SMTP_SSL")
+    def test_failures(self, smtp):
+        with patch.dict(os.environ, SMTP_PASSWORD=""):
+            self.assertEqual(self.client.post("/contact", json=self.data).status_code, 503)
+        bad = dict(self.data, email="sender@example.org\r\nBcc: person@example.org")
+        self.assertEqual(self.client.post("/contact", json=bad).status_code, 400)
+        smtp.assert_not_called()
+        smtp.side_effect = OSError("private@example.org")
+        response = self.client.post("/contact", json=self.data)
+        self.assertEqual(response.status_code, 502)
+        self.assertNotIn("private@example.org", response.text)

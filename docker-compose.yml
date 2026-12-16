@@ -10,6 +10,11 @@ services:
       DATABASE_URL: postgresql://app:app@db:5432/experience_home
       KIJIROBO_TOKEN: ${KIJIROBO_TOKEN:-}
       SITE_URL: ${SITE_URL:-}
+      CONTACT_TO: ${CONTACT_TO:-}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
     depends_on:
       db:
         condition: service_healthy

@@ -32,3 +32,7 @@ Flask + PostgreSQL。トップは /、記事一覧は /blog。初回起動時に
 ## ローカル検証
 
 Python 3.12 で pip install -r requirements.txt の後に python -m unittest -v と python -m flask run を実行します。DATABASE_URL が未設定の場合はローカルの blog.db（SQLite）を使います。
+
+## お問い合わせ
+
+本番サーバーの非公開の .env に CONTACT_TO（受信先）、SMTP_USER（送信元アドレス）、SMTP_PASSWORD（Gmail の場合はアプリパスワード）を設定して web コンテナを再作成します。既定は smtp.gmail.com の 465 番ポートで暗黙の TLS を使用します。変更する場合は SMTP_HOST と SMTP_PORT を設定します。認証設定がない場合は受付を休止します。

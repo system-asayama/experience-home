@@ -17,7 +17,8 @@
 <button aria-label="メニュー" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
 <nav id="nav">
 <a href="/">ホーム</a><a href="/#about">私たちについて</a><a href="/#business">事業内容</a><a href="/#works">開発実績</a><a href="/#company">会社概要</a>
-<a class="pill" href="/blog">ブログ {{arrow()}}</a>
+<a href="/blog">ブログ</a>
+<a class="pill" href="/#contact">お問い合わせ {{arrow()}}</a>
 </nav>
 </header>
 <main>
@@ -73,6 +74,13 @@
 <h2>Company<span>会社概要</span></h2>
 <dl>{% for key,value in [('会社名','株式会社Experience'),('所在地','岡山県岡山市北区今8-14-13 ベスグロビル3F'),('設立','2025年6月30日'),('資本金','300万円')] %}
 <dt>{{key}}</dt><dd>{{value}}</dd>{% endfor %}</dl>
+</section>
+<section class="block" id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Contact<span>お問い合わせ</span></h2>
+<div>
+<h3>開発のご相談・お問い合わせ</h3>
+{% include "contact.html" %}
+</div>
 </section>
 {% endif %}
 </main>
