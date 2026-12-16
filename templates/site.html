@@ -18,7 +18,7 @@
 <nav id="nav">
 <a href="/">ホーム</a><a href="/#about">私たちについて</a><a href="/#business">事業内容</a><a href="/#works">開発実績</a><a href="/#company">会社概要</a>
 <a href="/blog">ブログ</a>
-<a class="pill" href="/#contact">お問い合わせ {{arrow()}}</a>
+<a class="pill" href="{{ config.CONTACT_URL }}">お問い合わせ {{arrow()}}</a>
 </nav>
 </header>
 <main>
@@ -79,7 +79,8 @@
 <h2 id="contact-title">Contact<span>お問い合わせ</span></h2>
 <div>
 <h3>開発のご相談・お問い合わせ</h3>
-{% include "contact.html" %}
+<p>税理士法人OKS岡山のお問い合わせフォームが開きます。ご用件に「株式会社Experience宛」とご記入ください。</p>
+<a class="pill contact-link" href="{{ config.CONTACT_URL }}">お問い合わせフォームへ {{arrow()}}</a>
 </div>
 </section>
 {% endif %}

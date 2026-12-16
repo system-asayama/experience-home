@@ -108,13 +108,5 @@ footer{flex-direction:column;justify-content:center;gap:25px}
   .project h3{margin-top:12px}
 }
 
-#contact form{display:grid;gap:21px;margin-top:26px}
-#contact label{font-weight:600;font-size:15px}
-#contact input,#contact textarea{display:block;width:100%;margin-top:8px;padding:14px;border:1px solid #b6c7d8;border-radius:6px;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.6}
-#contact textarea{resize:vertical}
-#contact button{display:flex;align-items:center;justify-content:center;gap:24px;width:min(100%,260px);height:56px;border:0;background:var(--ink);color:white;border-radius:30px;font:inherit;cursor:pointer}
-#contact button:disabled{opacity:.55;cursor:default}
-#contact .note{font-size:14px;line-height:1.7}
-#contact [role=status]{color:#8a4321}
-#contact [role=status]:empty{display:none}
-#contact [role=status].success{color:#08694d}
+#contact .contact-link{display:inline-flex;margin-top:24px;gap:14px;font-size:15px}
+.contact-link svg{transform:rotate(-45deg)}

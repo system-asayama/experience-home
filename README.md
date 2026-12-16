@@ -35,4 +35,4 @@ Python 3.12 で pip install -r requirements.txt の後に python -m unittest -v 
 
 ## お問い合わせ
 
-本番サーバーの非公開の .env に CONTACT_TO（受信先）、SMTP_USER（送信元アドレス）、SMTP_PASSWORD（Gmail の場合はアプリパスワード）を設定して web コンテナを再作成します。既定は smtp.gmail.com の 465 番ポートで暗黙の TLS を使用します。変更する場合は SMTP_HOST と SMTP_PORT を設定します。認証設定がない場合は受付を休止します。
+お問い合わせは税理士法人OKS岡山の外部フォームへ案内します。リンク先は app.py の CONTACT_URL で管理します。サイト内での入力受付やメール送信は行いません。
